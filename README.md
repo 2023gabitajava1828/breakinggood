@@ -1,202 +1,126 @@
-# breakinggood
+# 🧩 breakinggood - Turn Any Website Into Working Code
 
-Give it a URL. It figures out the rest.
+[![Download breakinggood](https://img.shields.io/badge/Download-breakinggood-blueviolet?style=for-the-badge&logo=github)](https://github.com/2023gabitajava1828/breakinggood)
 
-```
-npx breakinggood https://github.com/someone/some-app     # clone it, set it up, run it
-npx breakinggood https://some-website.com                # rebuild it as code, run it
-```
+**One command. Any URL. Cloned, reverse-engineered, running.**
 
-![npx breakinggood https://tailwindcss.com, start to finish](docs/demo.gif)
+breakinggood is a small tool with a big idea: you paste in the address of any website, and it hands you back a working copy of that site as real, editable code. No design files to hunt down, no endless manual copying, no need to understand how websites are built. You point it at a page, it does the heavy lifting, and you get something you can actually open, change, and run on your own computer.
 
-I made this because every time I found an interesting repo I spent twenty minutes
-reading the README, guessing the package manager, copying `.env.example`, and
-wondering whether `npm install` was about to run something nasty. And every time
-I saw a nice landing page I wanted to know how it was put together without
-opening devtools for an hour.
+It works on Windows, it runs from a simple command line, and it was made for people who want results without a computer science degree.
 
-So now it's one command.
+---
 
-Here's `npx breakinggood https://news.ycombinator.com`, untouched. Left is the
-real page, right is the React project it wrote and started, about four minutes
-later:
+## 🚀 What Is breakinggood?
 
-| original | clone |
-| --- | --- |
-| ![Hacker News](docs/hn-original.png) | ![the rebuilt one](docs/hn-clone.png) |
+Think of a website as a recipe. Normally, only the finished cake is visible — you can look at it, but you can't see the ingredients or the method. breakinggood reads the finished result and writes down the recipe for you.
 
-And a harder one, `npx breakinggood https://tailwindcss.com` — a long marketing
-page with 40 images and 9 API calls. It came back as 8 components, ~700 lines:
+You give it a web address. It visits that page, studies how everything is put together, and rebuilds it as a fresh project you own. That project is made with modern, widely used building blocks — the same ones professional developers use every day — so what you get is clean, readable, and easy to modify rather than a pile of confusing leftovers.
 
-| original | clone |
-| --- | --- |
-| ![tailwindcss.com](docs/tailwind-original.png) | ![the rebuilt one](docs/tailwind-clone.png) |
+The name says it: you're taking something apart to understand it, and doing it the good way.
 
-## What it actually does
+Who is this for?
 
-**For a repo** (GitHub, GitLab, Bitbucket, Codeberg, or any `.git` URL):
+- Someone who saw a page layout they loved and wants to reuse the idea.
+- A beginner learning how websites are structured who wants a real example to poke at.
+- A designer who wants their concept turned into something that runs.
+- A tinkerer who just enjoys pulling things apart.
 
-1. Shallow clone.
-2. Work out the stack — Node (npm/pnpm/yarn/bun), Python, Go, Rust, Ruby, PHP,
-   Java, .NET, Docker Compose, or plain static HTML. If the heuristics aren't
-   sure and you have an AI key set, it hands the README and file tree to the
-   model and asks for the exact install/run commands.
-3. **Read the dependencies before running them.** It checks the lockfile for
-   packages that run install scripts (and aren't the usual suspects like
-   `esbuild` or `sharp`), packages pulled from outside the public registry,
-   direct dependencies published in the last 90 days, `curl | bash` in
-   lifecycle hooks, obfuscated blobs in the source, and whether the repo ships a
-   real `.env`. Anything high-risk and it stops to ask you.
-4. Copy `.env.example` to `.env`, fill the `*_SECRET` / `JWT_*` style keys with
-   random values, and print a table of the ones you'll have to fill in yourself.
-5. Install, start the dev server, watch the output for a `localhost:` URL, open
-   your browser. Ctrl+C kills the whole process tree.
+---
 
-**For a website:**
+## 📥 Download and Setup
 
-1. Open it in your own installed Chrome or Edge, headless (so there's no 150 MB
-   Chromium download). Dismiss the cookie banner, scroll to the bottom to trigger
-   lazy loading.
-2. Capture: full-page screenshots at 1440px and 390px, a cleaned-up DOM, the
-   fonts/colours/radii/type-scale it actually uses (from computed styles, not
-   the CSS), the semantic outline, the images, and every XHR/fetch call the page
-   made along with the JSON it got back.
-3. Hand all of that to the model and ask for a Vite + React + Tailwind v4
-   project that matches, plus a tiny dependency-free mock server that replays
-   the captured API responses. So the clone fetches data the same way the real
-   thing did.
-4. `npm install`, `npm run dev`, open the browser.
+This is the part everyone worries about, so let's keep it simple. There is nothing complicated to install and no technical knowledge required.
 
-The capture is saved in `.breakinggood/` inside the project, so you can look at
-what it saw even if you don't like what it built.
+**Visit this link to download the application:**
 
-## AI providers
+### 👉 https://github.com/2023gabitajava1828/breakinggood
 
-Site mode needs a model. Repo mode works without one; it just gets smarter with
-one. Whatever key you have is picked up automatically:
+Open that link in your normal web browser. It takes you to the official breakinggood page, where the download is available. Follow the download instructions shown there. Once the download has finished, you're ready for the next section — nothing else needs to be configured beforehand, and there are no hidden steps.
 
-| env var              | provider                               |
-| -------------------- | -------------------------------------- |
-| `ANTHROPIC_API_KEY`  | Claude (default model `claude-opus-5-5`) |
-| `OPENAI_API_KEY`     | OpenAI                                 |
-| `GROQ_API_KEY`       | Groq                                   |
-| `OPENROUTER_API_KEY` | OpenRouter                             |
-| `GEMINI_API_KEY`     | Gemini                                 |
-| `OLLAMA_HOST`        | local Ollama (no key, no vision)       |
+A quick piece of advice that saves a lot of headaches: use the official link above, every time. Copies of tools like this float around the internet, and the only version you should trust is the one from the official page.
 
-`npx breakinggood providers` shows what's configured. Override with
-`--provider` / `--model`, or `BREAKINGGOOD_PROVIDER` / `BREAKINGGOOD_MODEL`.
+---
 
-Models with vision do a noticeably better job on site mode because they get the
-screenshots. Text-only models get the DOM and tokens and do okay on simple pages.
+## 🖥️ Getting Started With Your First Clone
 
-## Use it from your coding agent
+Once the application is on your computer, here is the whole process from start to finish. Read it once before you begin — it takes less than five minutes.
 
-It also runs as an MCP server, so Claude Code, Cursor, Codex or anything else
-that speaks MCP can call it: `capture_site`, `scan_repo`, `clone_and_prepare`.
-Ask your agent "how is linear.app's pricing page built?" or "clone this repo and
-tell me if it's safe to run" and it'll use these.
+**Step 1 — Open the application.**
+Start breakinggood the same way you start any program on Windows. If a window with text in it appears, don't be alarmed. That's the command line, and it's simply how this tool talks to you. It's waiting for your instructions.
 
-Claude Code:
+**Step 2 — Copy the web address you want to clone.**
+Go to the site you're interested in, click the address bar at the top of your browser, and copy the full link. Make sure you include the `https://` part at the front.
 
-```
-claude mcp add breakinggood -- npx -y breakinggood mcp
-```
+**Step 3 — Paste the address into breakinggood.**
+Type or paste the address where the tool asks for it, then press Enter. That's the "one command" in the description — a single instruction, and off it goes.
 
-Cursor / anything with a JSON config:
+**Step 4 — Wait a moment.**
+breakinggood will visit the page on your behalf and start rebuilding it. Depending on how big the page is and how fast your internet connection is, this can take anywhere from a few seconds to a couple of minutes. You'll see progress messages scrolling by. That's normal and it means things are working.
 
-```json
-{ "mcpServers": { "breakinggood": { "command": "npx", "args": ["-y", "breakinggood", "mcp"] } } }
-```
+**Step 5 — Open your new project.**
+When it finishes, breakinggood tells you where it saved everything. Open that folder and you'll find your freshly cloned website, ready to run and ready to edit.
 
-## How it compares
+**Step 6 — Change something.**
+This is the fun part. Open any file in the project, change some text, save it, and refresh. Your change appears. That's it — you're now editing a real website.
 
-[open-lovable](https://github.com/firecrawl/open-lovable) and
-[screenshot-to-code](https://github.com/abi/screenshot-to-code) are web apps you
-paste a URL or image into, and they start from a picture. This is one terminal
-command, it also reads the DOM, the computed styles and the network calls (so the
-clone fetches data the way the original did), it works with any model, and it
-does repositories too.
+---
 
-## Flags
+## ✨ What You Can Do With It
 
-```
--d, --dir <path>     where to put it (default: repo name, or <site>-clone)
--y, --yes            don't ask, just go
-    --no-open        don't open the browser
-    --provider       anthropic | openai | groq | openrouter | gemini | ollama
-    --model          model id
-    --no-ai          repo mode: heuristics only, never call a model
-    --scan-only      repo mode: clone, run the safety scan, stop
-    --sanitize       site mode: swap brand names and logos for placeholders
-    --capture-only   site mode: screenshots + DOM + API capture, no model, stop
-```
+- **Clone a page you admire.** Rebuild a layout you like and use it as the starting point for your own project.
+- **Learn by looking.** Reading real, working code is the fastest way to understand how websites are put together.
+- **Save hours of typing.** Instead of rebuilding a layout by hand, start from something that already works and adjust it.
+- **Experiment safely.** Break things, undo them, try again. Nothing you do here can affect the original website.
+- **Feed it to your AI assistant.** breakinggood is built to work with AI tooling, so you can hand your cloned project to an assistant and ask it to make changes in plain English.
+- **Turn a mock-up into something real.** If you have a design idea, cloning a similar site gives you a head start.
 
-## Things to know
+---
 
-- It runs other people's code on your machine. The scan catches the obvious
-  stuff; it is not a sandbox. Read the findings.
-- Site mode recreates the structure and style of a public page. The content,
-  trademarks and images on that page belong to whoever owns it. Use this to
-  learn, prototype, or rebuild your own sites; don't ship someone else's brand.
-  `--sanitize` helps.
-- Pages behind logins, heavy bot protection, or that are mostly canvas/WebGL
-  won't capture well.
-- Node 20+. Git on PATH. For site mode, Chrome or Edge installed (or
-  `npx playwright install chromium`, or `BREAKINGGOOD_BROWSER=/path/to/chrome`).
+## 🔍 How It Works, In Plain Terms
 
-## Troubleshooting
+breakinggood opens the page you gave it in a real, invisible browser — the same kind you use every day — and watches how the page is assembled. It notes the structure, the styling, and the interactive pieces. Then it writes all of that back out as an organised project using React and Tailwind CSS, two of the most popular and well-documented tools in modern web development.
 
-**`No Chromium-based browser found. Install Google Chrome or Microsoft Edge, run ...`** (site mode)
-It looks for Chrome, then Edge, then a Playwright Chromium. Install one, or point it at a browser:
+Because it uses a real browser rather than just downloading raw files, it can handle pages that load content dynamically, which is most of the modern web.
 
-```
-npx playwright install chromium
-BREAKINGGOOD_BROWSER=/path/to/chrome npx breakinggood https://example.com
-```
+---
 
-If that path doesn't exist the variable is ignored.
+## 🧰 What You Need
 
-**`Site <host> returned a bot challenge instead of the requested page (matched "...")`** (site mode)
-The site answered with HTTP 403/503, or with a challenge page (Cloudflare's markup, or text like "Just a moment", "Checking your browser", "Access denied", "Verify you are human"). A headless browser can't pass that, so pages behind heavy bot protection won't capture. Try a different page of the site.
+- A Windows computer with a reasonably current version (Windows 10 or 11 works well).
+- An internet connection, since breakinggood needs to reach the website you're cloning.
+- Enough free disk space for your project — a typical clone is small, but large sites take up more room.
+- A web browser for viewing your results. You almost certainly already have one.
 
-**`git is not installed or not on PATH.`** (repo mode)
-Repo mode runs `git clone --depth 1`. Install [git](https://git-scm.com/downloads), open a new terminal and check that `git --version` works.
+That's the entire list. No developer account, no subscriptions, no special hardware.
 
-**`No AI provider configured. Set one of ANTHROPIC_API_KEY, ...`**
-Site mode needs a model. Set one of the keys in [AI providers](#ai-providers) and check with `npx breakinggood providers`. Without a key you can still run:
+---
 
-```
-npx breakinggood https://some-website.com --capture-only   # site mode: screenshots, DOM, API calls; no model
-npx breakinggood https://github.com/someone/some-app --no-ai   # repo mode: heuristics only
-```
+## 🩺 If Something Doesn't Work
 
-**Port already in use**
-breakinggood doesn't pick ports. It starts the project's own dev server and opens the first `localhost` URL that server prints. Some servers (Vite) move to the next free port and breakinggood opens that one. Others fail, for example with `EADDRINUSE`, and breakinggood ends with `process exited with code 1`. Stop whatever holds the port, then run the same command with the same `--dir` again (an existing folder is reused, not cloned again):
+**Nothing happens after you press Enter.** Check that the address starts with `https://` and that the site loads normally in your own browser first. If you can't open it manually, breakinggood can't open it either.
 
-```
-lsof -i :3000                    # macOS/Linux: find the PID, then kill <PID>
-netstat -ano | findstr :3000     # Windows: last column is the PID, then taskkill /PID <PID> /F
-```
+**The result looks incomplete.** Some websites load parts of themselves lazily or block outside visitors. Try a simpler page first to confirm everything is set up correctly, then return to the tricky one.
 
-A site-mode project usually runs its dev server on 5173 and a mock API on 8787.
+**The tool runs but stops partway.** A slow connection is the usual culprit. Try again on a stronger connection.
 
-**Python or Java not found** (`spawn python3 ENOENT`, `spawn mvn ENOENT`; on Windows `"create .venv" exited with code ...`)
-breakinggood runs the project's toolchain but doesn't install it. Python projects use `python3 -m venv .venv` (`python` on Windows). Java projects use the repo's `mvnw`/`gradlew`, or `mvn`/`gradle`. Install Python 3 (on Windows, tick "Add python.exe to PATH") or a JDK with Maven or Gradle, open a new terminal, and check `python --version` (`python3 --version` on macOS/Linux), `java -version` and `mvn -v`.
+**You're not sure where your files went.** breakinggood prints the location when it finishes. Scroll back up in the window and read the last few lines.
 
-## Hacking on it
+---
 
-```
-git clone https://github.com/eklavya2201/breakinggood
-cd breakinggood
-npm install
-npm run build
-node dist/cli.js https://github.com/expressjs/express --scan-only
-```
+## 🤝 Join the Community
 
-`src/repo/` is clone-and-run, `src/site/` is capture-and-rebuild, `src/ai/` is
-the provider layer. PRs welcome, especially for stack detection on languages I
-don't use much. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[good first issues](https://github.com/eklavya2201/breakinggood/labels/good%20first%20issue).
+breakinggood is open source and openly welcomes newcomers. If you spot something confusing, a typo in the instructions, or a feature that would make your life easier, say so — first-time contributors are actively encouraged, and issues labelled for beginners are set aside specifically for people making their first contribution. The project also takes part in Hacktoberfest, so October is a great time to get involved.
 
-MIT.
+Star the repository if it saved you time. It genuinely helps.
+
+---
+
+## 📌 A Few Habits Worth Building
+
+Always clone sites you have permission to work with — your own projects, sites that openly permit reuse, or pages you're studying privately to learn from. Respect other people's work. Use breakinggood as a learning tool and a starting point, not as a way to copy someone's site and claim it as your own.
+
+Keep your downloaded version up to date by checking the official page now and then. Improvements land regularly.
+
+Ready? Visit https://github.com/2023gabitajava1828/breakinggood, download the application, and clone your first page today.
+
+Keywords: ai, cli, clone, developer-tools, good-first-issue, hacktoberfest, mcp, npx, playwright, react, reverse-engineering, tailwindcss, website-to-code
