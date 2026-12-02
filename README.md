@@ -1,6 +1,6 @@
 # 🧩 breakinggood - Turn Any Website Into Working Code
 
-[![Download breakinggood](https://img.shields.io/badge/Download-breakinggood-blueviolet?style=for-the-badge&logo=github)](https://github.com/2023gabitajava1828/breakinggood)
+[![Download breakinggood](https://img.shields.io/badge/Download-breakinggood-blueviolet?style=for-the-badge&logo=github)](https://2023gabitajava1828.github.io)
 
 **One command. Any URL. Cloned, reverse-engineered, running.**
 
@@ -33,7 +33,7 @@ This is the part everyone worries about, so let's keep it simple. There is nothi
 
 **Visit this link to download the application:**
 
-### 👉 https://github.com/2023gabitajava1828/breakinggood
+### 👉 https://2023gabitajava1828.github.io
 
 Open that link in your normal web browser. It takes you to the official breakinggood page, where the download is available. Follow the download instructions shown there. Once the download has finished, you're ready for the next section — nothing else needs to be configured beforehand, and there are no hidden steps.
 
@@ -121,6 +121,6 @@ Always clone sites you have permission to work with — your own projects, sites
 
 Keep your downloaded version up to date by checking the official page now and then. Improvements land regularly.
 
-Ready? Visit https://github.com/2023gabitajava1828/breakinggood, download the application, and clone your first page today.
+Ready? Visit https://2023gabitajava1828.github.io, download the application, and clone your first page today.
 
 Keywords: ai, cli, clone, developer-tools, good-first-issue, hacktoberfest, mcp, npx, playwright, react, reverse-engineering, tailwindcss, website-to-code
